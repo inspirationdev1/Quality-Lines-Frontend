@@ -33,7 +33,8 @@ export default function Category() {
     const fetchCategory = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`/api/category/get/${params.categoryId}`);
+        // const res = await fetch(`/api/category/get/${params.categoryId}`);
+        const res = await fetch(`${baseUrl}/category/get/${params.categoryId}`);
         const data = await res.json();
         if (data.success === false) {
           setError(true);
