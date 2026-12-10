@@ -121,8 +121,10 @@ export default function CreateListing() {
 
     try {
       // if (formData.imageUrls.length<1) return setError('You must upload at least one image');
-      if (files.length<1) return setError('You must upload at least one image');
-      if (+formData.regularPrice < +formData.discountPrice) return setError('Discount price must be lower than regular price');
+      if (files.length < 1)
+        return setError("You must upload at least one image");
+      if (+formData.regularPrice < +formData.discountPrice)
+        return setError("Discount price must be lower than regular price");
 
       console.log(files);
       const fd = new FormData();
@@ -298,7 +300,7 @@ export default function CreateListing() {
               />
               <div className="flex flex-col items-center">
                 <p>Regular Price</p>
-                <span className="text-xs">(Per month)</span>
+                <span className="text-xs">(SAR)</span>
               </div>
             </div>
             {formData.offer && (
@@ -315,7 +317,7 @@ export default function CreateListing() {
                 />
                 <div className="flex flex-col items-center">
                   <p>Discounted Price</p>
-                  <span className="text-xs">(Per month)</span>
+                  <span className="text-xs">(SAR)</span>
                 </div>
               </div>
             )}
